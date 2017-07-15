@@ -38,7 +38,9 @@ PATH=$PATH:/opt/toolchains/toolchain-arm_cortex-a9_gcc-6.1.0_musl-1.1.15_eabi/bi
 
 ## Kernel sources
 
-Now its time to compile the `xt_set.ko` module, you'll need to use the `linux-4.4` kernel sources as this what DD-WRT uses for firmware builds:
+Now its time to compile the `xt_set.ko` module. The kernel source you use needs to match the firmware build of your router. This can be determined by running `uname -r` via telnet or SSH or alternatively going to: `http://routerip/Status_Router.asp` and looking at the "kernel version" information. Based on this you'll need to build the module against the matching kernel source. Newer builds for the R7000 will use the `linux-4.4` kernel source, if you run an older build before the 4.4 kernel, you'll need to find the matching kernel source within `src/linux/universal`.
+
+Assuming you'll be using the `linux-4.4` sources, follow these steps:
 
 ```
 cd src/linux/universal/linux-4.4
