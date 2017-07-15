@@ -8,4 +8,4 @@ As covered in the main README.md, you need the following for proper ipset suppor
 * dnsmasq (compiled with ipset support)
 * ipset (compatible with Linux kernel 3.x and 4.x)
 
-Fortunately, projects like Entware-ng already provide these packages so its fairly easy to use opkg to install them, but only caveat is ipset must be compiled with DD-WRT kernel sources rather than Entware's (which is actually OpenWRT) to ensure compatibility, otherwise you'll like end up with errors when running various `ipset` commands or worse, kernel panic your router.
+Fortunately, projects like Entware-ng already provide these packages so its fairly easy to use opkg to install them, but only caveat is ipset must be compiled with DD-WRT kernel sources rather than Entware's (which is actually OpenWRT) to ensure compatibility, otherwise you'll like end up with errors when running various `ipset` commands or worse, kernel panic your router. In additional the `xt_set.ko` kernel module also needs to be compiled with DD-WRT kernel sources for compatibility.
