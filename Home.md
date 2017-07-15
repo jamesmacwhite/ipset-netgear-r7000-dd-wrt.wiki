@@ -1,1 +1,1 @@
-This repository should provide all the necessary packages and modules to load into various DD-WRT builds, but if you want to compile things yourself, I'll cover some basic steps in order to do this. 
+This repository should provide all the necessary packages and modules to load ipset support into various DD-WRT builds for the R7000, but if you want to compile things yourself, I'll cover some basic steps in order to do this.
