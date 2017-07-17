@@ -1,4 +1,4 @@
-One of the most common uses of ipset is being able to create DNS based rulesets in conjunction with dnsmasq and iptables. Typically, this often required when you want to selectively route certain websites differently i.e. bypass a VPN. Being able to use DNS based rules is much more maintainable and friendly when services like Netflix have massive CDN networks making obtaining all ASN/IP ranges pretty much impossible.
+One of the most common uses of ipset is being able to create DNS based rulesets in conjunction with dnsmasq and iptables. Typically, this often required when you want to selectively route certain websites differently i.e. bypass a VPN. Being able to use DNS based rules is much more maintainable and friendly when services like Netflix which utilise massive CDN networks making obtaining all ASN/IP ranges pretty much impossible.
 
 ## Creating ipset policies
 
