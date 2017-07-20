@@ -1,4 +1,6 @@
-One of the most common uses of ipset is being able to create DNS based rulesets in conjunction with dnsmasq and iptables. Typically, this often required when you want to selectively route certain websites differently i.e. bypass a VPN. Being able to use DNS based rules is much more maintainable and friendly when services like Netflix which utilise massive CDN networks making obtaining all ASN/IP ranges pretty much impossible.
+One of the most common uses of ipset is being able to create DNS based rulesets in conjunction with dnsmasq and iptables. Typically, this often required when you want to selectively route certain websites differently i.e. bypass a VPN. Being able to use DNS based rules is much more maintainable and friendly when services like Netflix who utilises massive CDN networks make obtaining all ASN/IP ranges pretty much impossible.
+
+ipset is also a more elegant way of storing single IPv4 or IPv6 ranges, compared to vanilla iptables.
 
 ## Creating ipset policies
 
@@ -19,7 +21,7 @@ A request made to whatsmyip.org would return `208.64.38.55` and this would be wr
 
 ## dnsmasq configuration
 
-In dnsmasq, you create an ipset policy like so, referencing the two rulesets you just created:
+In dnsmasq, you reference an ipset policy like so:
 
 ```
 ipset=/domain.com/anotherdomain.com/somethingelse.org/EXAMPLE_BYPASS_V4,EXAMPLE_BYPASS_V6
@@ -33,7 +35,7 @@ You then assign the domains in the ipset policy to a specific ruleset, each ipse
 
 ## Firewall configuration
 
-Using iptables, you'll now want to mark traffic within the ipset policy to be treated differently by your router, this can be achieved with these rules. You will need a recent version of iptables installed for the `--match-set` directive to work, you will also need the ensure the mangle table is available on your router.
+Using iptables, you'll now want to mark traffic within the ipset policy to be treated differently by your router, this can be achieved with these rules. You will need a recent version of iptables installed for the `--match-set` directive to work, you will also need the ensure the mangle table is available on your router. For IPv4 it should already be loaded. For IPv6 you may have to load the `ip6t_mangle` module.
 
 ```
 # IPv4 example
@@ -63,15 +65,17 @@ ip -6 route add table 100 default dev $(nvram get wan_ifname)
 ipset rules are saved in memory, upon a reboot they will be lost, in order to ensure you keep your ipset rules, you can run:
 
 ```
-ipset save > /jffs/ipset.rules
+ipset save > /tmp/ipset.rules
 ```
 
 This will write all currently rules stored IP address values into a file. To restore them you reverse the command:
 
 ```
-ipset restore < /jffs/ipset.rules
+ipset restore < /tmp/ipset.rules
 ```
 
-Adding the save command to your shutdown script is probably a good idea, this will however only be valid when a graceful shutdown or reboot occurs, if for example an unexpected power loss occurs, the shutdown script would not run. Instead, it might also be a good idea to periodically have the ipset save command run as a cronjob, overwriting the file at fairly regular intervals.
+When writing the file you will obviously want to store it on persistent storage such as JFFS or a USB device formatted with EXT2/3 or FAT.
 
-In your startup script you can then add the ipset restore command so the rules are reloaded on reboot. You should ensure that the kernel module `xt_set.ko` is loaded and all ipset based commands are available in the boot process before running any commands related to it.
+Adding the save command to your shutdown script is probably a good idea, such a save action will only work when a graceful shutdown or reboot occurs, if for example an unexpected power loss occurs, the shutdown script would not run. Instead, it might also be a good idea to periodically have the ipset save command run as a cronjob, overwriting the file at fairly regular intervals.
+
+In your startup script you can then add the ipset restore command so the rules are reloaded on reboot. You should ensure that the kernel module `xt_set.ko` is loaded and all ipset based commands are available in the boot process before running any commands related to it otherwise the restore is likely to fail.
