@@ -16,9 +16,9 @@ CONFIG_PACKAGE_ipset=y
 
 This will build ipset as a .ipk package for easy installation.
 
-In addition, to make sure the kernel sources are compatible, you might want to also edit the `package/network/utils/ipset/Makefile` and change `--with-kbuild` to the DD-WRT kernel source directory based on same sources you used for the `xt_set.ko` module.
+In addition, for absolute compatibility, you might want to also edit the `package/network/utils/ipset/Makefile` and change `--with-kbuild` to the DD-WRT kernel source directory based on same sources you used for the `xt_set.ko` module, rather than using the build directory within Entware-ng.
 
-Finally, you can then compile ipset
+Finally, you can then compile ipset as normal.
 
 ```
 make package/ipset/compile
