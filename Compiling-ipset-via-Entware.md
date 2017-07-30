@@ -1,4 +1,4 @@
-Entware-ng is setup for cross-compiling various packages, so I've tended to borrow from it for the required packages, rather than having to setup my own cross-compiling setup. I know lazy. Alternatively you can download the source of ipset from: http://ipset.netfilter.org/install.html and cross-compile it yourself.
+Entware-ng is setup for cross-compiling various packages, so I've tended to borrow from it for adding additional packages for DD-WRT, rather than having to setup my own cross-compiling setup. I know lazy. Alternatively you can download the source of ipset from: http://ipset.netfilter.org/install.html and cross-compile it yourself.
 
 If you haven't already got the Entware-ng build environment, you should follow this guide first:
 
