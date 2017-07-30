@@ -22,15 +22,20 @@ Here's a small script that will do this for you. Modify the paths and values acc
 
 ```
 #!/bin/bash 
-ENTWARE_NG_SOURCE_DIR="/root/Entware-ng" # Change to your local path 
+# Entware-ng source paths
+ENTWARE_NG_SOURCE_DIR="/root/Entware-ng" # Change to the root of where the Entware-ng source tree is
 ENTWARE_NG_IPSET_MAKEFILE="${ENTWARE_NG_SOURCE_DIR}/package/network/utils/ipset/Makefile" 
+
+# DD-WRT source paths
 DD_WRT_SOURCE_DIR="/root/dd-wrt" # Change to the root of where the DD-WRT source tree is 
 DD_WRT_KERNEL_TARGET="linux-4.4" # Change if you need to use kernel 3.10 
 DD_WRT_KERNEL_SOURCE_DIR="${DD_WRT_SOURCE_DIR}/src/linux/universal/${DD_WRT_KERNEL_TARGET}" 
 
-echo "Replacing Entware-ng kernel source dir with DD-WRT kernel source dir" 
+echo 'Replacing $(LINUX_DIR) with absolute path to DD-WRT kernel source dir" 
 sed -i "s@\$(LINUX_DIR)@${DD_WRT_KERNEL_SOURCE_DIR}@" "${ENTWARE_NG_IPSET_MAKEFILE}" 
 ```
+
+Essentially this just replaces the `$(LINUX_DIR)` value in the ipset Makefile via `sed`
 
 Finally, you can then compile ipset as normal.
 
