@@ -18,6 +18,20 @@ This will build ipset as a .ipk package for easy installation.
 
 In addition, for absolute compatibility, you might want to also edit the `package/network/utils/ipset/Makefile` and change `--with-kbuild` to the DD-WRT kernel source directory based on same sources you used for the `xt_set.ko` module, rather than using the build directory within Entware-ng.
 
+Here's a small script that will do this for you. Modify the paths and values according to your requirements:
+
+```
+#!/bin/bash 
+ENTWARE_NG_SOURCE_DIR="/root/Entware-ng" # Change to your local path 
+ENTWARE_NG_IPSET_MAKEFILE="${ENTWARE_NG_SOURCE_DIR}/package/network/utils/ipset/Makefile" 
+DD_WRT_SOURCE_DIR="/root/dd-wrt" # Change to the root of where the DD-WRT source tree is 
+DD_WRT_KERNEL_TARGET="linux-4.4" # Change if you need to use kernel 3.10 
+DD_WRT_KERNEL_SOURCE_DIR="${DD_WRT_SOURCE_DIR}/src/linux/universal/${DD_WRT_KERNEL_TARGET}" 
+
+echo "Replacing Entware-ng kernel source dir with DD-WRT kernel source dir" 
+sed -i "s@\$(LINUX_DIR)@${DD_WRT_KERNEL_SOURCE_DIR}@" "${ENTWARE_NG_IPSET_MAKEFILE}" 
+```
+
 Finally, you can then compile ipset as normal.
 
 ```
