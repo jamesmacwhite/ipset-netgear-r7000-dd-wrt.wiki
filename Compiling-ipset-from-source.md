@@ -2,7 +2,7 @@ If you don't want to use Entware-ng, you can manually compile ipset and other pa
 
 ## Prerequisites
 
-Unlike Entware-ng, there is no setup build environment in which to compile packages for different architectures. Instead you'll need to setup your toolchains and paths manually.
+Unlike Entware-ng, compiling via the source itself without any buildroot requires manually preparation. Instead you'll need to setup your toolchains and paths manually.
 
 For DD-WRT you'll want to refer to the [toolchains section](https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/wiki/Compiling-the-xt_set.ko-module#toolchains) of the kernel source guide, in order to setup the right environment.
 
