@@ -1,7 +1,8 @@
 This repository should provide all the necessary packages and modules to load ipset support into various DD-WRT builds for the Netgear R7000, without getting your hands dirty. 
 
-* Kernel 3.10.x builds - https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/tree/dd-wrt-kernel-3.10
-* Kernel 4.4.x builds - https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/tree/dd-wrt-kernel-4.4
+* [Kernel 3.10.x builds](https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/tree/dd-wrt-kernel-3.10)
+* [Kernel 4.4.x builds](https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/tree/dd-wrt-kernel-4.4)
+* [Latest kernel version](https://github.com/jamesmacwhite/ipset-netgear-r7000-dd-wrt/tree/master)
 
 If you want to compile things yourself, I'll cover some basic steps in order to do this. Some people don't like running modules compiled by strangers on the internet, that's a good thing!
 
