@@ -47,7 +47,7 @@ cd libmnl-1.0.4
 You'll need to build the source with the correct host definition. You can use the toolchain content to determine the correct value.
 
 ```
-./configure --host=arm-openwrt-linux-muslgnueabi --enable-static --disable-shared
+./configure --host=arm-openwrt-linux --enable-static --disable-shared
 ```
 
 If everything was successful, run make
@@ -71,7 +71,7 @@ Next you'll need to cross-compile, referencing the libmnl libs as well as the ap
 $HOME corresponds to the home directory of the user you are running as.
 
 ```
-./configure libmnl_CFLAGS="-I$HOME/libmnl-1.0.4/include" libmnl_LIBS="-L$HOME/libmnl-1.0.4/src/.libs -lmnl" --host=arm-openwrt-linux-muslgnueabi --with-kbuild=$HOME/dd-wrt/src/linux/universal/linux-4.4 --with-kmod=no --enable-static --disable-shared
+./configure libmnl_CFLAGS="-I$HOME/libmnl-1.0.4/include" libmnl_LIBS="-L$HOME/libmnl-1.0.4/src/.libs -lmnl" --host=arm-openwrt-linux --with-kbuild=$HOME/dd-wrt/src/linux/universal/linux-4.4 --with-kmod=no --enable-static --disable-shared
 ```
 
 If everything was successful, you can then run make:
