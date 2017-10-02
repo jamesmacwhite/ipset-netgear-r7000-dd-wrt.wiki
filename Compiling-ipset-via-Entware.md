@@ -4,6 +4,10 @@ If you haven't already got the Entware-ng build environment, you should follow t
 
 https://github.com/Entware-ng/Entware-ng/wiki
 
+For newer routers which uses newer kernels such as 3.x or 4.x, you can also use the "Entware for kernel 3.x" project, which is a fork of Entware-ng designed for newer routers. The configuration and compiling instructions are the same.
+
+https://github.com/Entware-for-kernel-3x/Entware-ng-3x
+
 ### Building the ipset package
 
 Before running the compile command for building ipset, you'll want to make a couple of changes.
