@@ -7,7 +7,7 @@ Before obtaining the DD-WRT source tree, you should install the following packag
 You can adapt this for other Linux distributions such as Fedora, Arch Linux, openSUSE etc. I build on Ubuntu, so here are the Debian/Ubuntu packages required:
 
 ```
-build-essential libssl-dev libncurses5-dev tar unzip gawk zlib1g-dev subversion binutils patch bzip2 flex bison gettext libc6 ccache
+build-essential libssl-dev libncurses5-dev tar unzip gawk zlib1g-dev subversion binutils patch bzip2 flex bison gettext libc6 ccache bc
 ```
 
 ## Obtaining the DD-WRT source tree
